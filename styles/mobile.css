@@ -1,0 +1,134 @@
+/* 
+CORES
+#D92B04
+#45858C
+#A0D9D9
+#D9C589
+#BF9765
+
+#8C1C3A
+#BF244E
+#F2A88D
+#D9765F
+#BF8821
+
+FONTES
+font-family: 'Caveat' , cursive;
+font-family: 'EB Garamond' , serif;
+font-family: 'Marhey' ,  cursive;
+font-family: 'Mynerve' , cursive;
+font-family: 'Roboto' , sans-serif;
+
+*/
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+/*NAVEBAR*/
+
+/* NAVEBAR - background responsivo */
+@media screen and (max-width: 1200px) {
+    header {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('../images/Mcapa.jpg');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        font-size: 35px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    header {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('../images/Pcapa.jpg');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        font-size: 15px;
+    }
+}
+
+/* RESPONSIVIDADE: TELAS MENORES QUE 1200px */
+@media screen and (max-width: 1199px) {
+    
+    header nav#nav-esq {
+        justify-content: space-between;
+    }
+    
+    /* Mostra o ícone do menu apenas em telas menores que 1200px */
+    header nav#nav-esq ul#icone-menu {
+        display: flex !important;
+        list-style: none;
+        
+    }
+    
+    /* Esconde o menu normal em telas menores */
+    header nav#nav-esq ul#menu-principal {
+        flex-direction: column;
+        width: 50%;
+        height: 85vh;
+        background: linear-gradient(rgb(217,151,113) 0%, rgb(116,105,83) 45%, rgb(115,59,47) 100%);
+        padding-top: .5rem;
+        position: absolute;
+        top: 9.3rem;
+        right: 0;
+        z-index: 999;
+        display: none; /* Começa escondido */
+    }
+    
+    /* Mostra o menu quando tiver a classe 'ativo' */
+    header nav#nav-esq ul#menu-principal.ativo {
+        display: flex !important;
+    }
+    
+    header nav#nav-esq ul#menu-principal li {
+        margin: .5rem;
+        margin-left: 1rem;
+    }
+    
+    header nav#nav-esq ul#menu-principal a {
+        font-size: 120%;
+    }
+    
+    /* Ajuste do ícone close */
+    header nav#nav-esq ul#icone-menu li#menux {
+        display: none;
+    }
+    
+    header nav#nav-esq ul#icone-menu li#menu {
+        display: block;
+    }
+    
+    /* Quando o menu estiver aberto, mostra o X e esconde o hambúrguer */
+    header nav#nav-esq ul#icone-menu.aberto li#menu {
+        display: none;
+    }
+    
+    header nav#nav-esq ul#icone-menu.aberto li#menux {
+        display: block;
+    }
+}
+
+/* Para telas MAIORES que 1200px, garante que o menu normal aparece */
+@media screen and (min-width: 1200px) {
+    header nav#nav-esq ul#icone-menu {
+        display: none !important;
+    }
+    
+    header nav#nav-esq ul#menu-principal {
+        display: flex !important;
+    }
+}
+
+
+
+
+
+
+
